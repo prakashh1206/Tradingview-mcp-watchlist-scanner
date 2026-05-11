@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradingView MCP Watchlist Scanner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TradingView MCP Watchlist Scanner</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#watchlist">Watchlist</a>
+      <a href="#setup">Setup</a>
+      <a href="#code">Code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-assisted market workflow</p>
+        <h1>Automated TradingView scans for crypto, stocks, forex, and metals.</h1>
+        <p class="lead">
+          A custom MCP setup that connects Claude/Codex to TradingView Desktop, scans a rules-based watchlist, and saves structured 12-hour reports.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#setup">View Setup</a>
+          <a class="button secondary" href="https://github.com/tradesdontlie/tradingview-mcp" target="_blank" rel="noreferrer">Base MCP Repo</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="project status">
+        <div class="terminal-header">
+          <span></span><span></span><span></span>
+        </div>
+        <pre><code>tv_health_check
+success: true
+cdp_connected: true
+api_available: true
+
+scan schedule
+09:03 and 21:03 daily
+
+watchlist
+BTC ETH SOL AAPL TSLA NVDA
+EURUSD GBPUSD USDJPY USDINR AEDCNY</code></pre>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Features</h2>
+      <div class="grid">
+        <article>
+          <h3>MCP Connection</h3>
+          <p>Connects to TradingView Desktop through Chrome DevTools Protocol on local port 9222.</p>
+        </article>
+        <article>
+          <h3>Watchlist Scanner</h3>
+          <p>Cycles through symbols and timeframes to collect quotes, OHLCV summaries, RSI values, and chart levels.</p>
+        </article>
+        <article>
+          <h3>Bias Rules</h3>
+          <p>Classifies assets as bullish, bearish, or neutral using rules stored in JSON.</p>
+        </article>
+        <article>
+          <h3>Saved Reports</h3>
+          <p>Stores scan results as timestamped JSON reports for review and history tracking.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="watchlist" class="section split">
+      <div>
+        <h2>Current Watchlist</h2>
+        <p>The scanner covers crypto, equities, and major currency pairs.</p>
+      </div>
+      <ul class="chips" id="watchlistItems"></ul>
+    </section>
+
+    <section id="setup" class="section">
+      <h2>Setup Commands</h2>
+      <div class="code-block">
+        <button data-copy="setupCode">Copy</button>
+        <pre id="setupCode"><code>git clone https://github.com/tradesdontlie/tradingview-mcp.git C:\Users\bhanu\tradingview-mcp
+cd C:\Users\bhanu\tradingview-mcp
+npm install
+
+C:\Users\bhanu\tradingview-mcp\scripts\launch_tv_debug.bat
+node C:\Users\bhanu\tradingview-mcp\src\cli\index.js status</code></pre>
+      </div>
+    </section>
+
+    <section id="code" class="section">
+      <h2>Main Files</h2>
+      <div class="file-list">
+        <div><strong>rules.json</strong><span>Watchlist, timeframe, bias, and risk rules.</span></div>
+        <div><strong>scripts/run_12hr_update.ps1</strong><span>PowerShell automation runner for reports.</span></div>
+        <div><strong>mcp-example.json</strong><span>Example local MCP server config.</span></div>
+        <div><strong>index.html</strong><span>Static website for GitHub Pages.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for local market analysis and TradingView automation. Not financial advice.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
